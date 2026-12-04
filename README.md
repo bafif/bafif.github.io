@@ -86,7 +86,8 @@ shows the poster and the browser's controls. They are recorded, not edited:
 ```sh
 tools/videos/tellmap.sh                      # TellMAP in Godot, headless inside cage (needs ~/tmap)
 node tools/grabar.mjs video https://bafif.github.io/foja/editor/ public/video/foja.mp4 --ancho 1440 --alto 860 \
-  --esperar 5000 --segundos 14 --lento 0.25 --antes @tools/videos/foja-ejemplo.js --guion tools/videos/foja.mjs
+  --esperar 5000 --segundos 14 --lento 0.25 --antes "window.inesEjemplo = $(cat ../foja/examples/fictional.project.json); void 0" \
+  --antes @tools/videos/foja-ejemplo.js --guion tools/videos/foja.mjs        # needs foja next to this repository
 node tools/grabar.mjs video http://localhost:8080/ public/video/rocola.mp4 --ancho 1366 --alto 900 --escala 2 \
   --selector .rc-bisel --recorte .rc-bisel --segundos 10 --lento 0.12      # with the dev stack up
 ```
@@ -96,6 +97,23 @@ each with the page's own time and lets ffmpeg resample them to a steady 30 frame
 even though a capture takes much longer than a frame. A `--guion` module can scroll, type or click on the way.
 Make each poster from the first frame (`ffmpeg -i x.mp4 -frames:v 1 x.png`, then `magick x.png -quality 80 x.webp`)
 and keep each video under 2 MB.
+
+Foja's video and screenshot show Inés Ejemplo, the made-up person of Foja's tests (`examples/fictional.project.json`
+in foja), loaded through «Importar JSON» in a fresh browser profile; «Empezar con el ejemplo» opens my real CV, which
+stays out of the site. The screenshot is the bank entry of her current job, taken large and scaled down so the
+editor's toolbar fits on one line:
+
+```sh
+node tools/grabar.mjs captura https://bafif.github.io/foja/editor/ foja --ancho 1440 --alto 864 --escala 2 \
+  --esperar 2500 --antes "window.inesEjemplo = $(cat ../foja/examples/fictional.project.json); void 0" \
+  --antes @tools/videos/foja-ejemplo.js \
+  --antes '[...document.querySelectorAll("button")].find((b) => b.textContent.trim() === "Banco de entradas")?.click()' \
+  --antes '[...document.querySelectorAll("button")].find((b) => b.textContent.startsWith("Desarrolladora full stack"))?.click()'
+magick foja/01-body.png -filter Lanczos -resize 1200x720 -strip -quality 82 public/img/proyectos/foja-editor.webp
+rm -r foja
+```
+
+The link preview below shows that screenshot: render it again whenever the screenshot changes.
 
 ## Link preview
 

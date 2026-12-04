@@ -1,8 +1,8 @@
 // Foja's video (README, "Videos"): type a new subtitle and watch the preview
-// follow, then try the three styles. Run with foja-ejemplo.js as --antes, which opens the example CV first.
+// follow, then try the three styles. Run with foja-ejemplo.js as --antes, which opens Inés Ejemplo's CV first.
 const pasos = [];
 let escrito = -1;
-const texto = "Programador y técnico electrónico";
+const texto = "Desarrolladora full stack y docente";
 
 const en = (t, js) => pasos.push({ t, js, hecho: false });
 

@@ -89,7 +89,8 @@ con movimiento reducido muestra el póster y los controles del navegador. Son gr
 ```sh
 tools/videos/tellmap.sh                      # TellMAP en Godot, headless dentro de cage (necesita ~/tmap)
 node tools/grabar.mjs video https://bafif.github.io/foja/editor/ public/video/foja.mp4 --ancho 1440 --alto 860 \
-  --esperar 5000 --segundos 14 --lento 0.25 --antes @tools/videos/foja-ejemplo.js --guion tools/videos/foja.mjs
+  --esperar 5000 --segundos 14 --lento 0.25 --antes "window.inesEjemplo = $(cat ../foja/examples/fictional.project.json); void 0" \
+  --antes @tools/videos/foja-ejemplo.js --guion tools/videos/foja.mjs        # necesita foja al lado de este repo
 node tools/grabar.mjs video http://localhost:8080/ public/video/rocola.mp4 --ancho 1366 --alto 900 --escala 2 \
   --selector .rc-bisel --recorte .rc-bisel --segundos 10 --lento 0.12      # con el stack de desarrollo levantado
 ```
@@ -100,6 +101,23 @@ parejos, así el video sale fluido aunque una captura tarde mucho más que un cu
 scroll, escribir o hacer clic en el camino. Hacé cada póster a partir del primer cuadro
 (`ffmpeg -i x.mp4 -frames:v 1 x.png`, después `magick x.png -quality 80 x.webp`) y mantené cada video por debajo de
 los 2 MB.
+
+El video y la captura de Foja muestran a Inés Ejemplo, la persona inventada de los tests de Foja
+(`examples/fictional.project.json` en foja), cargada con «Importar JSON» en un perfil del navegador nuevo; «Empezar
+con el ejemplo» abre mi CV real, que queda fuera del sitio. La captura es la entrada del banco de su trabajo actual,
+tomada en grande y achicada para que la barra del editor entre en un renglón:
+
+```sh
+node tools/grabar.mjs captura https://bafif.github.io/foja/editor/ foja --ancho 1440 --alto 864 --escala 2 \
+  --esperar 2500 --antes "window.inesEjemplo = $(cat ../foja/examples/fictional.project.json); void 0" \
+  --antes @tools/videos/foja-ejemplo.js \
+  --antes '[...document.querySelectorAll("button")].find((b) => b.textContent.trim() === "Banco de entradas")?.click()' \
+  --antes '[...document.querySelectorAll("button")].find((b) => b.textContent.startsWith("Desarrolladora full stack"))?.click()'
+magick foja/01-body.png -filter Lanczos -resize 1200x720 -strip -quality 82 public/img/proyectos/foja-editor.webp
+rm -r foja
+```
+
+La vista previa del enlace, más abajo, muestra esa captura: volvé a renderizarla cada vez que cambia.
 
 ## Vista previa del enlace
 

@@ -415,8 +415,8 @@ export const showcases: ShowcaseSource[] = [
       img(
         "foja-editor.webp",
         {
-          es: "El editor de Foja: a la izquierda el formulario de una entrada de experiencia, a la derecha la vista previa de mi CV, con esa entrada resaltada",
-          en: "Foja's editor: on the left the form of a work experience entry, on the right the preview of my CV, with that entry highlighted",
+          es: "El editor de Foja: a la izquierda el formulario de una entrada de experiencia, a la derecha la vista previa del CV de ejemplo de Foja, de una persona inventada, con esa entrada resaltada",
+          en: "Foja's editor: on the left the form of a work experience entry, on the right the preview of Foja's sample CV, of a made-up person, with that entry highlighted",
         },
         1200,
         720,
