@@ -9,7 +9,7 @@ type ProjectImageSource = { src: string; alt: Text; width: number; height: numbe
 type ProjectVideoSource = { src: string; poster: string; label: Text; caption: Text; width: number; height: number };
 
 /** Each showcase wears its own project's look; the skin picks the component that draws it. */
-export type Skin = "tellmap" | "urna" | "xport" | "foja" | "rocola" | "pocket";
+export type Skin = "tellmap" | "urna" | "foja" | "rocola" | "pocket";
 
 type ShowcaseSource = {
   id: string;
@@ -299,72 +299,6 @@ export const showcases: ShowcaseSource[] = [
         800,
       ),
     },
-  },
-  {
-    id: "xport",
-    skin: "xport",
-    name: "xport",
-    kind: { es: "Extensión + servicio local", en: "Extension + local service" },
-    tagline: {
-      es: "Los tweets de una cuenta de X, entre dos fechas, en un CSV.",
-      en: "An X account's tweets, between two dates, in a CSV.",
-    },
-    short: {
-      es: "Tweets por rango de fechas a CSV, con el tope de uso fijado en el código.",
-      en: "Tweets by date range to CSV, with the usage cap fixed in the code.",
-    },
-    description: {
-      es:
-        "Una extensión para Chrome y Firefox recorre la búsqueda de X por vos, copia lo que la página ya descargó y se lo " +
-        "pasa a un servicio local en FastAPI, que lo guarda sin repetir y arma un CSV por cuenta. Todo gira alrededor de un " +
-        "tope: nunca más de 900.000 posts en cualquier ventana de 24 horas, por debajo del millón que permiten los términos " +
-        "de X. El tope es una constante del código, no una opción de configuración.",
-      en:
-        "A Chrome and Firefox extension goes through X's search for you, copies what the page has already downloaded and " +
-        "hands it to a local FastAPI service, which stores it without repeats and builds a CSV per account. Everything turns " +
-        "on a cap: never more than 900,000 posts in any 24-hour window, below the million X's terms allow. The cap is a " +
-        "constant in the code, not a setting.",
-    },
-    highlights: [
-      {
-        es: "Ventana deslizante de 24 h, con su registro en una base SQLite aparte: borrar los tweets no pone la cuenta en cero.",
-        en: "A sliding 24-hour window, logged in a separate SQLite database: deleting the tweets doesn't reset the count.",
-      },
-      {
-        es:
-          "La extensión, hecha con WXT, recorre la búsqueda sola, esquiva el corte de unos 1000 resultados achicando el rango " +
-          "y retoma entre sesiones desde lo ya capturado.",
-        en:
-          "The extension, built with WXT, goes through the search by itself, gets around the cutoff at about 1000 results " +
-          "by narrowing the range and resumes across sessions from what it already captured.",
-      },
-      {
-        es: "Arquitectura por capas con el backend intercambiable (scraping o API oficial) detrás de una interfaz.",
-        en: "A layered architecture with a swappable backend (scraping or the official API) behind an interface.",
-      },
-      {
-        es: "Más de 300 tests, tipado estricto con mypy y lint con ruff; el servicio corre en un contenedor Alpine (Podman) detrás de nginx.",
-        en: "Over 300 tests, strict typing with mypy and linting with ruff; the service runs in an Alpine container (Podman) behind nginx.",
-      },
-    ],
-    stack: ["Python 3.12", "FastAPI", "SQLite", "TypeScript", "WXT", "Podman", "uv", "mypy"],
-    year: 2026,
-    status: "Beta",
-    links: [
-      { label: seeSite, href: site("xport") },
-      { label: repository, href: gh("xport") },
-    ],
-    images: [
-      img(
-        "xport-popup.webp",
-        {
-          es: "El popup de xport con datos de ejemplo: servicio local, cuenta, rango de fechas, los botones Capturar y Exportar CSV y el uso de las últimas 24 horas",
-          en: "xport's popup with sample data: local service, account, date range, the capture and CSV export buttons and the usage over the last 24 hours",
-        },
-        720,
-        1232,
-      ),
-    ],
   },
   {
     id: "foja",

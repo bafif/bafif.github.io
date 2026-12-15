@@ -70,8 +70,8 @@ sobre negro.
 ## Movimiento
 
 Cada vitrina entra a medida que aparece al hacer scroll y tiene una animación chiquita propia, sacada de lo que
-hace el proyecto: el mapa de TellMAP se desplaza dentro de su marco, una línea de escaneo recorre el lector de Urna,
-la consulta de xport se escribe sola, EX Emulators tacha el flag que lo hace crashear. La pantalla de «reproduciendo»
+hace el proyecto: el mapa de TellMAP se desplaza dentro de su marco, una línea de escaneo recorre el lector de Urna y
+EX Emulators tacha el flag que lo hace crashear. La pantalla de «reproduciendo»
 de Rocola no es una captura sino el tema Ámbar dibujado en HTML y CSS (`src/components/vitrinas/RocolaPantalla.astro`),
 con las burbujas, el 45 que gira, las lamparitas que se persiguen y un reloj que sigue la canción. El chip del hero
 hace correr una señal por sus patas.

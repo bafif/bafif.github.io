@@ -68,7 +68,7 @@ publishing (I see as a protan): nothing told apart by hue alone, and no red as t
 ## Motion
 
 Each showcase comes in as it scrolls into view and has a small animation of its own, taken from what the project
-does: the TellMAP map drifts inside its frame, a scan line sweeps Urna's reader, the xport query types itself out,
+does: the TellMAP map drifts inside its frame, a scan line sweeps Urna's reader and
 EX Emulators crosses out the flag that crashes. Rocola's now-playing screen is not a screenshot but the Ámbar theme
 drawn in HTML and CSS (`src/components/vitrinas/RocolaPantalla.astro`), with the bubbles, the turning 45, the
 chasing bulbs and a clock that follows the song. The chip in the hero runs a signal around its pins.

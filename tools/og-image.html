@@ -151,6 +151,11 @@
         object-position: center top;
       }
 
+      /* Five projects: the last one takes the whole row. */
+      .proyectos figure:last-child {
+        grid-column: 1 / -1;
+      }
+
       .proyectos figcaption {
         padding: 8px 12px 10px;
         font-size: 17px;
@@ -197,7 +202,6 @@
       <figure><img src="../public/img/proyectos/urna-telefonos-oscuro.webp" alt="" /><figcaption>Urna Abierta</figcaption></figure>
       <figure><img src="../public/img/proyectos/rocola-ambar-reproduciendo.webp" alt="" /><figcaption>Rocola</figcaption></figure>
       <figure><img src="../public/img/proyectos/foja-editor.webp" alt="" /><figcaption>Foja</figcaption></figure>
-      <figure><img src="../public/img/proyectos/xport-popup.webp" alt="" style="object-position: center 6%" /><figcaption>xport</figcaption></figure>
       <figure>
         <div class="chip"><b>BCM21654</b><span data-en="Cortex-A9 · no idiv">Cortex-A9 · sin idiv</span></div>
         <figcaption>EX Emulators</figcaption>

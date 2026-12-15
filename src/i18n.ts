@@ -57,8 +57,8 @@ const ui = {
   /** The link to the other version, written in that version's language. */
   otroIdioma: { es: "English", en: "Español" },
   ogAlt: {
-    es: "Los proyectos de Bautista Fiori, con capturas de TellMAP, Urna Abierta, Rocola, Foja, xport y EX Emulators",
-    en: "Bautista Fiori's projects, with screenshots of TellMAP, Urna Abierta, Rocola, Foja, xport and EX Emulators",
+    es: "Los proyectos de Bautista Fiori, con capturas de TellMAP, Urna Abierta, Rocola, Foja y EX Emulators",
+    en: "Bautista Fiori's projects, with screenshots of TellMAP, Urna Abierta, Rocola, Foja and EX Emulators",
   },
 };
 

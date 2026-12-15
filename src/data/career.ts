@@ -22,10 +22,6 @@ export const timeline: MilestoneSource[] = [
       { es: "Urna Abierta, la app libre para fiscales.", en: "Urna Abierta, the free app for poll watchers." },
       { es: "Foja, mi editor de CV, queda en línea.", en: "Foja, my CV editor, goes online." },
       { es: "Rocola llega a beta pública.", en: "Rocola reaches public beta." },
-      {
-        es: "xport, para bajar tweets a CSV sin pasar el tope de X.",
-        en: "xport, to download tweets to CSV without going over X's cap.",
-      },
       { es: "EX Emulators corriendo en el Galaxy Pocket Plus.", en: "EX Emulators running on the Galaxy Pocket Plus." },
     ],
   },

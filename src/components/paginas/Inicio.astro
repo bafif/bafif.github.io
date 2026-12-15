@@ -7,7 +7,6 @@ import Chip from "../Chip.astro";
 import FormularioContacto from "../FormularioContacto.astro";
 import TellMap from "../vitrinas/TellMap.astro";
 import Urna from "../vitrinas/Urna.astro";
-import Xport from "../vitrinas/Xport.astro";
 import Foja from "../vitrinas/Foja.astro";
 import Rocola from "../vitrinas/Rocola.astro";
 import Pocket from "../vitrinas/Pocket.astro";
@@ -67,7 +66,7 @@ const s = localize(
   lang,
 );
 
-const skins = { tellmap: TellMap, urna: Urna, xport: Xport, foja: Foja, rocola: Rocola, pocket: Pocket } as const;
+const skins = { tellmap: TellMap, urna: Urna, foja: Foja, rocola: Rocola, pocket: Pocket } as const;
 ---
 
 <Base title="Bautista Fiori · Portfolio" description={s.descripcion} lang={lang} route="inicio">
