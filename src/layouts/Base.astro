@@ -17,7 +17,9 @@ const other: Lang = lang === "es" ? "en" : "es";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternates = route && { es: new URL(routes[route].es, Astro.site), en: new URL(routes[route].en, Astro.site) };
 // Link previews (WhatsApp, Telegram, LinkedIn...) need an absolute URL. Source: tools/og-image.html.
-const ogImage = new URL(lang === "en" ? "/og.en.jpg" : "/og.jpg", Astro.site);
+// LinkedIn and WhatsApp keep an image by its URL: bump OG_VERSION every time og.jpg changes.
+const OG_VERSION = "2026-12-14";
+const ogImage = new URL(`${lang === "en" ? "/og.en.jpg" : "/og.jpg"}?v=${OG_VERSION}`, Astro.site);
 const ogImageAlt = t[lang].ogAlt;
 const locales = { es: "es_AR", en: "en_US" };
 ---

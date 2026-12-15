@@ -131,8 +131,8 @@ google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --w
 magick og.png -strip -quality 86 -interlace JPEG public/og.en.jpg && rm og.png
 ```
 
-WhatsApp keeps a preview per link for a while: a link already shared before the change can keep showing the old
-one.
+WhatsApp and LinkedIn keep the image by its URL, so after rendering it again bump `OG_VERSION` in
+`src/layouts/Base.astro`. Even then, a link already shared before the change can keep showing the old one for a while.
 
 ## Deploy
 

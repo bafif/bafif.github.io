@@ -135,8 +135,9 @@ google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --w
 magick og.png -strip -quality 86 -interlace JPEG public/og.en.jpg && rm og.png
 ```
 
-WhatsApp guarda la vista previa de cada enlace por un tiempo: un enlace que ya se compartió antes del cambio puede
-seguir mostrando la vieja.
+WhatsApp y LinkedIn guardan la imagen por su URL: después de volver a generarla, subí `OG_VERSION` en
+`src/layouts/Base.astro`. Aun así, un enlace que ya se compartió antes del cambio puede seguir mostrando la vieja
+por un tiempo.
 
 ## Despliegue
 
